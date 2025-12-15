@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Slideshow Gambar</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background-color: #f2f4f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .slideshow {
+            background: #ffffff;
+            width: 420px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .buttons {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            background-color: #f1680c;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+<body>
+
+<div class="slideshow">
+    <h3>Slideshow Gambar</h3>
+
+    <img src="anggur.jpg" class="slide">
+    <img src="jeruk.jpg" class="slide">
+    <img src="semangka.png" class="slide">
+    <img src="lemon.jpg" class="slide">
+
+    <div class="buttons">
+        <button id="prev">Prev</button>
+        <button id="next">Next</button>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function(){
+        let index = 0;
+        let slides = $(".slide");
+
+        slides.eq(index).fadeIn();
+
+        $("#next").click(function(){
+            slides.eq(index).fadeOut(function(){
+                index = (index + 1) % slides.length;
+                slides.eq(index).fadeIn();
+            });
+        });
+
+        $("#prev").click(function(){
+            slides.eq(index).fadeOut(function(){
+                index = (index - 1 + slides.length) % slides.length;
+                slides.eq(index).fadeIn();
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

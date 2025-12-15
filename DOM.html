@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Content Manipulation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            text-align: center;
+        }
+        .biodata {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+            background-color: #f9f9f9;
+        }
+        img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+        button {
+            margin: 5px;
+            padding: 10px 15px;
+            background-color: rgb(16, 42, 88);
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgb(16, 42, 88);
+        }
+    </style>
+</head>
+<body>
+    <h1>Dynamic Content Manipulation</h1>
+    
+    <div id="biodata" class="biodata">
+        <img id="foto" src="Foto Kayla.jpg" alt="Foto Profil">
+        <h2 id="nama">Nama: Kayla Azzahra</h2>
+        <p id="nim">NIM: 0110125106</p>
+        <p id="prodi">Program Studi: Sistem Informasi</p>
+    </div>
+    
+    <div>
+        <button onclick="ubahNama()">Ubah Nama</button>
+        <button onclick="ubahProdi()">Ubah Program Studi</button>
+        <button onclick="gantiFoto()">Ganti Foto</button>
+        <button onclick="sembunyikanBiodata()">Sembunyikan Biodata</button>
+        <button onclick="tampilkanBiodata()">Tampilkan Biodata</button>
+    </div>
+
+    <input type="file" id="uploadFoto" accept="image/*" style="display:none;">
+
+    <script>
+        function ubahNama() {
+            var namaBaru = prompt("Masukkan nama baru:");
+            if (namaBaru) {
+                document.getElementById("nama").innerHTML = "Nama: " + namaBaru;
+            }
+        }
+
+        function ubahProdi() {
+            var prodiBaru = prompt("Masukkan program studi baru:");
+            if (prodiBaru) {
+                document.getElementById("prodi").innerHTML = "Program Studi: " + prodiBaru;
+            }
+        }
+
+        function gantiFoto() {
+            document.getElementById("uploadFoto").click();
+        }
+
+        document.getElementById("uploadFoto").addEventListener("change", function(event) {
+            var file = event.target.files[0];
+            if (file) {
+                var url = URL.createObjectURL(file);
+                document.getElementById("foto").setAttribute("src", url);
+            }
+        });
+
+        function sembunyikanBiodata() {
+            document.getElementById("biodata").style.display = "none";
+        }
+
+        function tampilkanBiodata() {
+            document.getElementById("biodata").style.display = "block";
+        }
+    </script>
+</body>
+</html>

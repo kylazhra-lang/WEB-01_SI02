@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Modern Notification</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: "Inter", "Segoe UI", sans-serif;
+            background-color: #f5f7fa;
+            height: 100vh;
+            margin: 0;
+            padding: 40px;
+        }
+
+        button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 10px;
+            background-color: #334155;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            letter-spacing: 0.3px;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        #notification {
+            display: none;
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: 340px;
+            background-color: #ecfdf5;
+            border-left: 6px solid #10b981;
+            border-radius: 14px;
+            padding: 18px 20px;
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+        }
+
+        .notif-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #065f46;
+            margin-bottom: 6px;
+        }
+
+        .notif-text {
+            font-size: 14px;
+            color: #064e3b;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<button id="showNotif">Simpan Perubahan</button>
+
+<div id="notification">
+    <div class="notif-title">Perubahan Tersimpan!</div>
+    <div class="notif-text">
+        Semua data berhasil diperbarui tanpa kendala.
+        Silakan lanjutkan aktivitas Anda.
+    </div>
+</div>
+
+<script>
+    $("#showNotif").click(function () {
+        $("#notification")
+            .css({
+                "background-color": "#ecfdf5",
+                "border-left-color": "#10b981"
+            })                                   // ubah warna
+            .fadeIn(500)                        // fade in
+            .slideDown(500)                    // slide down
+            .delay(3000)                       // tunggu 3 detik
+            .slideUp(500)                      // slide up
+            .fadeOut(500);                     // fade out
+    });
+</script>
+
+</body>
+</html>

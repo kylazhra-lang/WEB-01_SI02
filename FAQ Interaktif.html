@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ Bahasa Pemrograman</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .faq-box {
+            background: #ffffff;
+            width: 520px;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1f2933;
+            margin-bottom: 22px;
+        }
+
+        .faq-item {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+
+        .question {
+            padding: 14px 16px;
+            background: #f9fafb;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background= 0.2s;
+        }
+
+        .answer {
+            padding: 14px 16px;
+            display: none;
+            background: #ffffff;
+            color: #374151;
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="faq-box">
+    <h2>FAQ Bahasa Pemrograman</h2>
+
+    <div class="faq-item">
+        <div class="question">Apa itu HTML?</div>
+        <div class="answer">
+            HTML adalah bahasa markup yang digunakan untuk membuat struktur halaman web.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question">Apa fungsi CSS?</div>
+        <div class="answer">
+            CSS digunakan untuk mengatur tampilan dan layout halaman web agar lebih menarik.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question">Untuk apa Java digunakan?</div>
+        <div class="answer">
+            Java sering digunakan untuk aplikasi desktop, mobile (Android), dan sistem skala besar.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question">Kenapa Python populer?</div>
+        <div class="answer">
+            Python populer karena sintaksnya sederhana dan banyak digunakan di data science serta AI.
+        </div>
+    </div>
+
+    <div class="faq-item">
+        <div class="question">Apa peran JavaScript?</div>
+        <div class="answer">
+            JavaScript membuat halaman web menjadi interaktif dan dinamis.
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function(){
+
+        // Klik → tampil / sembunyikan jawaban
+        $(".question").click(function(){
+            $(this).next(".answer").toggle();
+        });
+
+        // Hover → biru, keluar → normal
+        $(".question").hover(
+            function(){
+                $(this).css("color", "#2563eb");
+            },
+            function(){
+                $(this).css("color", "#1f2933");
+            }
+        );
+
+    });
+</script>
+
+</body>
+</html>
